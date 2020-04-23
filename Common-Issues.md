@@ -37,4 +37,4 @@ clean:
 
 ## "SYNauth: OUTGOING not enough space on skb" debug message in /var/log/messages
 
-**Solution**: This is not an error, it's just an informative message that SYNwall had to enlarge the Socket Buffer. Until you don't see something like _"OUTGOING skb expand failed"_ you are safe
+**Solution**: This is not an error, it's just an informative message saying that SYNwall had to enlarge the Socket Buffer. Until you don't see something like _"OUTGOING skb expand failed"_ you are safe
