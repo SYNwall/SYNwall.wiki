@@ -32,4 +32,9 @@ all:
         rm -r -f *.mod.c .*.cmd *.symvers *.o
 
 clean:
-        make -C $(KERNEL) M=$(PWD) ```
+        make -C $(KERNEL) M=$(PWD)
+```
+
+## "SYNauth: OUTGOING not enough space on skb" debug message in /var/log/messages
+
+**Solution**: This is not an error, it's just an informative message that SYNwall had to enlarge the Socket Buffer. Until you don't see something like _"OUTGOING skb expand failed"_ you are safe
