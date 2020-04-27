@@ -38,3 +38,12 @@ clean:
 ## "SYNauth: OUTGOING not enough space on skb" debug message in /var/log/messages
 
 **Solution**: This is not an error, it's just an informative message saying that SYNwall had to enlarge the Socket Buffer. Until you don't see something like _"OUTGOING skb expand failed"_ you are safe
+
+## "WARNING: CPU: 0 PID: 463 at net/core/dev.c:2461 skb_warn_bad_offload+0xac/0xfc" at boot time in Raspberry Pi
+
+**Solution**: Random issue saw on Raspberry Pi. Looks like this happens if the module is loaded too early and may be conflicting with some other drivers. To solve it, just load it at the end of the boot process, for example by adding in ```/etc/crontab``` something like:
+
+```
+# Starts SYNwall
+@reboot root /bin/sleep 30 && /sbin/modprobe SYNwall
+```
