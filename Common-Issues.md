@@ -15,25 +15,14 @@ or
      
 ## "error: ‘KBUILD_MODNAME’ undeclared (first use in this function)" at compile time
 
-**Solution**: on some older kernels, the Makefile is not fully compatible. Try the following
+**Solution**: on some older kernels, the Makefile is not fully compatible. This error usually appears when compiling both SYNwall and SYNgate modules.
+As a workaround you can run:
 
-```obj-m := SYNwall.o
+```make SYNWALL=1```
 
-PWD := $(shell pwd)
-KERNEL := /lib/modules/$(shell uname -r)/build
-DEBUG := 0
-DBGVLV := 0
-SYNwall-objs += SYNwall_netfilter.o SYNquark.o SYNauth.o
-ccflags-y += -O2 -Wall -DDEBUG -DDBGLVL
+or
 
-all:
-        make -C $(KERNEL) M=$(PWD) modules
-        strip --strip-debug *.ko
-        rm -r -f *.mod.c .*.cmd *.symvers *.o
-
-clean:
-        make -C $(KERNEL) M=$(PWD)
-```
+```make SYNGATE=1```
 
 ## "SYNauth: OUTGOING not enough space on skb" debug message in /var/log/messages
 
