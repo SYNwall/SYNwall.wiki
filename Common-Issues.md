@@ -36,3 +36,16 @@ or
 # Starts SYNwall
 @reboot root /bin/sleep 30 && /sbin/modprobe SYNwall
 ```
+
+## modprobe fails with "Operation not permitted" and "Lockdown: modprobe: Loading of unsigned module is restricted; see man kernel_lockdown.7" appears in logs
+
+**Solution**: This may be due to the "Kernel Lockdown" [feature](https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/linux-fs.git/commit/?h=lockdown-20180330&id=d78bf678059f83e22bec8ada1a448e22b9b90203). 
+
+You may have to disable the feature to load the module:
+
+```
+# echo 1 > /proc/sys/kernel/sysrq
+# echo x > /proc/sysrq-trigger
+```
+
+Check [here](https://unix.stackexchange.com/questions/543576/modprobe-fails-with-operation-not-permitted/543580#543580) for more information
