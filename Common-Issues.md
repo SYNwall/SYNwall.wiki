@@ -48,4 +48,4 @@ You may have to disable the feature to load the module:
 # echo x > /proc/sysrq-trigger
 ```
 
-Check [here](https://unix.stackexchange.com/questions/543576/modprobe-fails-with-operation-not-permitted/543580#543580) for more information
+Check [here](https://unix.stackexchange.com/questions/543576/modprobe-fails-with-operation-not-permitted/543580) for more information
