@@ -30,7 +30,7 @@ or
 
 ## "WARNING: CPU: 0 PID: 463 at net/core/dev.c:2461 skb_warn_bad_offload+0xac/0xfc" at boot time in Raspberry Pi
 
-**Solution**: Random issue saw on Raspberry Pi. Looks like this happens if the module is loaded too early and may be conflicting with some other drivers. To solve it, just load it at the end of the boot process, for example by adding in ```/etc/crontab``` something like:
+**Solution**: Issue saw on Raspberry Pi 3. Looks like this happens if the module is loaded too early and may be conflicting with some other drivers. To solve it, just load it at the end of the boot process, for example by adding in ```/etc/crontab``` something like:
 
 ```
 # Starts SYNwall
@@ -49,3 +49,9 @@ You may have to disable the feature to load the module:
 ```
 
 Check [here](https://unix.stackexchange.com/questions/543576/modprobe-fails-with-operation-not-permitted/543580) for more information
+
+## avahi-daemon crashes on startup or shutdown
+
+With some very specific ARM configuration a crash of the `avahi-daemon` has been observed, when the daemon is stopped (so it is visible at shutdown time usually). At this time it is not clear if the problem is in SYNwall or somewhere else. If you see it, please open an issue so we'll try to investigate.
+
+**Solution**: the quick solution is to disable the `avahi-daemon` if not needed.
