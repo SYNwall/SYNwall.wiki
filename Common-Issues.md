@@ -4,11 +4,7 @@
 _As a side effect of this, you can notice delays in establishing connections_
 
 **Solution**: This error occurs when you have UDP protocol enabled, but you miss the "CONNTRACK" module
-in the Kernel. If it is not automatically loaded, you can force it in different ways:
-
-```modprobe nf_conntrack_ipv4```
-
-or 
+in the Kernel. If it is not automatically loaded, you can force it by issuing:
 
 ```iptables -A OUTPUT -m conntrack --ctstate NEW,RELATED,ESTABLISHED -j ACCEPT```
 
