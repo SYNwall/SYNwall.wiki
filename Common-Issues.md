@@ -1,5 +1,5 @@
 
-## "SYNwall: INCOMING UDP conntrack info invalid. May be we are missing a module" debug message in /var/log/messages
+## "SYNwall: Looks like some modules needed for UDP tracking are missing" debug message in /var/log/messages
 
 _As a side effect of this, you can notice delays in establishing connections_
 
