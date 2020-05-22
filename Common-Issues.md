@@ -51,3 +51,13 @@ Check [here](https://unix.stackexchange.com/questions/543576/modprobe-fails-with
 With some very specific ARM configuration a crash of the `avahi-daemon` has been observed, when the daemon is stopped (so it is visible at shutdown time usually). At this time it is not clear if the problem is in SYNwall or somewhere else. If you see it, please open an issue so we'll try to investigate.
 
 **Solution**: the quick solution is to disable the `avahi-daemon` if not needed.
+
+## "cc1: error: code model kernel does not support PIC mode" error at compile time
+
+Kernel does not support Position Independent Code, so if your compiler is defaulting to this, you may want to disable the PIE for the SYNwall compilation.
+
+**Solution**: add the flag `-fno-pie` in the Makefile, modifying the `ccflags-y` as follow:
+
+```
+ccflags-y += -O2 -Wall $(DEBUG) $(DBGLVL) -fno-pie
+```
